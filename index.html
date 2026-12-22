@@ -132,6 +132,12 @@ nav a.on{background:var(--red);box-shadow:0 0 10px var(--red);height:22px;border
  .mix{grid-template-columns:1fr}.shot-row{grid-template-columns:1fr 1fr}nav{display:none}
  section{padding:8vh 6vw}
 }
+@media (max-width:600px){
+ .mix{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .tile{font-size:9px;padding:6px;min-width:0;overflow:hidden}.tile[class*=" e"]{font-size:7.5px}
+ .tile.done:before{font-size:7px;top:6px;left:6px}
+ .grp-h{flex-wrap:wrap;gap:8px 12px}.cards{grid-template-columns:minmax(0,1fr)}.shot-row{gap:10px}.shot .cap .h{font-size:13px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.tile{opacity:1;transform:none}}
 </style>
 </head>
@@ -194,12 +200,78 @@ nav a.on{background:var(--red);box-shadow:0 0 10px var(--red);height:22px;border
 </section>
 
 <section id="campanas" data-t="Campañas">
+ <style>
+.camp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.viz{border:1px solid var(--line);border-radius:16px;background:radial-gradient(120% 90% at 50% 40%,#1d1214 0%,#0d0d0f 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.viz svg{width:100%;height:auto;display:block;font-family:Fig,system-ui,sans-serif;font-weight:800}
+.card .viz{margin:-24px -24px 6px;border-width:0 0 1px;border-radius:0}
+.fl{animation:fl 5s ease-in-out infinite}.fl2{animation:fl 6s ease-in-out -2s infinite}.fl3{animation:fl 5.5s ease-in-out -3.5s infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.on{animation:on 4s steps(1) infinite}.off{opacity:0;animation:off 4s steps(1) infinite}
+@keyframes on{0%{opacity:0}45%{opacity:1}}
+@keyframes off{0%{opacity:1}45%{opacity:0}}
+.tap{opacity:0;transform-box:fill-box;transform-origin:center;animation:tap 4s ease-out infinite}
+@keyframes tap{0%,35%{opacity:0;transform:scale(.3)}45%{opacity:.9}65%,100%{opacity:0;transform:scale(2.2)}}
+.sube{animation:sube 3.6s ease-in infinite}.s2{animation-delay:1.2s}.s3{animation-delay:2.4s}
+@keyframes sube{0%{opacity:0;transform:translateY(30px)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px)}}
+.ruta{stroke-dasharray:8 8;animation:ruta 1.2s linear infinite}
+@keyframes ruta{to{stroke-dashoffset:-32}}
+.paso{animation:paso 5s ease-out infinite}.p2{animation-delay:.7s}.p3{animation-delay:1.4s}
+@keyframes paso{0%{opacity:.15}18%,90%{opacity:1}100%{opacity:.15}}
+.pulso{transform-box:fill-box;transform-origin:center;animation:pulso 2.6s ease-out infinite}
+@keyframes pulso{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.gira{transform-origin:200px 140px;animation:gira 40s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.flujo{stroke-dasharray:4 10;animation:ruta 1.6s linear infinite}
+@media (max-width:900px){.camp{grid-template-columns:1fr}}
+</style>
  <div class="wrap">
   <div class="kicker rv">Además de los 16 vídeos</div>
   <h2 class="rv">Dos campañas <span class="neon">publicitarias</span></h2>
   <p class="lead rv">Os proponemos una para <b>ganar seguidores</b> y otra para <b>vender</b>.</p>
-  <div class="grp"><div class="grp-h rv"><span class="dot" style="background:var(--red)"></span><h3>Campaña 1 · Seguidores</h3><span class="ct">1 vídeo</span></div><div class="cards"><article class="card rv" style="--k:var(--red)"><div class="num">VÍDEO DE VALOR</div><h4>Síguenos: aquí se aprende de coches</h4><p class="why">Objetivo: que la gente correcta os siga, con una razón clara para quedarse.</p><dl><dt>Cómo</dt><dd>Enseñamos los mejores coches y contamos lo que van a encontrar: datos de coches, rutas, importaciones y cómo llegar a tener un deportivo. Cierra pidiendo que os sigan.</dd><dt>Necesitamos</dt><dd>Quién presenta y los coches que queráis destacar.</dd></dl></article></div></div>
-  <div class="grp"><div class="grp-h rv"><span class="dot" style="background:var(--red)"></span><h3>Campaña 2 · Ventas</h3><span class="ct">Dos opciones: elegid la que más necesitéis</span></div><div class="cards"><article class="card rv" style="--k:var(--red)"><div class="num">OPCIÓN A</div><h4>Jesús, el de las importaciones</h4><p class="why">Si quieres importar un coche, llámanos y te ayudamos.</p><dl><dt>Cómo</dt><dd>Jesús a cámara, con clientes felices, entregas y los coches que ya habéis traído.</dd><dt>Necesitamos</dt><dd>A Jesús, imágenes de entregas con permiso del cliente y cuántos coches habéis importado.</dd></dl></article><article class="card rv" style="--k:var(--red)"><div class="num">OPCIÓN B</div><h4>Buscamos inversores</h4><p class="why">La misma prueba de confianza, dirigida a quien quiera invertir con vosotros.</p><dl><dt>Cómo</dt><dd>Vuestra experiencia: clientes felices, coches gestionados y cómo trabajáis. Sin prometer rentabilidad.</dd><dt>Necesitamos</dt><dd>Qué le ofrecéis exactamente al inversor, las cifras reales y revisión legal antes de publicar.</dd></dl></article></div></div>
+  <div class="grp"><div class="grp-h rv"><span class="dot" style="background:var(--red)"></span><h3>Campaña 1 · Seguidores</h3><span class="ct">1 vídeo</span></div><div class="camp"><div class="viz rv"><svg viewBox="0 0 400 320" role="img" aria-label="Un móvil con un reel y el botón Seguir, rodeado de los temas que contaremos">
+<rect x="138" y="14" width="124" height="292" rx="22" fill="#0b0b0d" stroke="#4a4a52" stroke-width="2.5"/>
+<rect x="178" y="22" width="44" height="8" rx="4" fill="#2a2a2f"/>
+<rect x="146" y="38" width="108" height="260" rx="12" fill="#161014"/>
+<path d="M146 190L254 170V286Q254 298 242 298H158Q146 298 146 286Z" fill="#1f1416"/>
+<g stroke="#ffd9a0" stroke-width="1.6" fill="none" opacity=".8"><path d="M160 64L240 58L206 92Z"/></g>
+<g transform="translate(153 142) scale(.78)"><path d="M4 31C4 22 10 20 24 18C36 16 44 5 64 5C80 5 88 12 96 17C110 18 120 21 120 28L119 32H106A12 12 0 0 0 82 32H42A12 12 0 0 0 18 32H6Z" fill="#f4f4f5"/><path d="M41 17C48 10 54 8 64 8C74 8 80 12 86 17Z" fill="#111114"/><path d="M63 8V17" stroke="#f4f4f5" stroke-width="2"/><g fill="#0b0b0c" stroke="#9a9aa2" stroke-width="3"><circle cx="30" cy="32" r="8.5"/><circle cx="94" cy="32" r="8.5"/></g></g>
+<ellipse cx="200" cy="178" rx="50" ry="5" fill="#E61F22" opacity=".28"/>
+<rect x="156" y="206" width="66" height="7" rx="3.5" fill="#d0d0d5"/><rect x="156" y="219" width="88" height="6" rx="3" fill="#55555c"/>
+<g><rect x="156" y="244" width="88" height="30" rx="8" fill="#E61F22"/>
+<g class="off"><text x="200" y="264" text-anchor="middle" font-size="14" fill="#fff">Seguir</text></g>
+<g class="on"><rect x="156" y="244" width="88" height="30" rx="8" fill="#2a2a2f"/><text x="200" y="264" text-anchor="middle" font-size="14" fill="#fff">Siguiendo ✓</text></g></g>
+<circle class="tap" cx="224" cy="262" r="14" fill="none" stroke="#fff" stroke-width="2.5"/>
+<g transform="translate(242 214)"><path class="sube " d="M0 6C-2 2 -11 0 -11 -6C-11 -12 -3 -13 0 -7C3 -13 11 -12 11 -6C11 0 2 2 0 6Z" fill="#E61F22"/></g><g transform="translate(232 222)"><path class="sube s2" d="M0 6C-2 2 -11 0 -11 -6C-11 -12 -3 -13 0 -7C3 -13 11 -12 11 -6C11 0 2 2 0 6Z" fill="#E61F22"/></g><g transform="translate(246 226)"><path class="sube s3" d="M0 6C-2 2 -11 0 -11 -6C-11 -12 -3 -13 0 -7C3 -13 11 -12 11 -6C11 0 2 2 0 6Z" fill="#E61F22"/></g>
+<g class="fl"><rect x="4" y="56" width="126" height="30" rx="15" fill="#17171a" stroke="#E61F22" stroke-width="1.2"/><text x="67.0" y="76" text-anchor="middle" font-size="13" fill="#f4f4f5">Datos de coches</text></g><g class="fl2"><rect x="34" y="160" width="64" height="30" rx="15" fill="#17171a" stroke="#E61F22" stroke-width="1.2"/><text x="66.0" y="180" text-anchor="middle" font-size="13" fill="#f4f4f5">Rutas</text></g>
+<g class="fl3"><rect x="276" y="92" width="112" height="30" rx="15" fill="#17171a" stroke="#E61F22" stroke-width="1.2"/><text x="332.0" y="112" text-anchor="middle" font-size="13" fill="#f4f4f5">Importaciones</text></g><g class="fl"><rect x="276" y="204" width="108" height="30" rx="15" fill="#17171a" stroke="#E61F22" stroke-width="1.2"/><text x="330.0" y="224" text-anchor="middle" font-size="13" fill="#f4f4f5">Tu deportivo</text></g>
+<g stroke="#E61F22" stroke-width="1.2" class="flujo" fill="none" opacity=".7"><path d="M124 80L138 90"/><path d="M98 176L138 180"/><path d="M276 108L262 118"/><path d="M276 220L262 214"/></g>
+</svg></div><article class="card rv" style="--k:var(--red)"><div class="num">VÍDEO DE VALOR</div><h4>Síguenos: aquí se aprende de coches</h4><p class="why">Objetivo: que la gente correcta os siga, con una razón clara para quedarse.</p><dl><dt>Cómo</dt><dd>Enseñamos los mejores coches y contamos lo que van a encontrar: datos de coches, rutas, importaciones y cómo llegar a tener un deportivo. Cierra pidiendo que os sigan.</dd><dt>Necesitamos</dt><dd>Quién presenta y los coches que queráis destacar.</dd></dl></article></div></div>
+  <div class="grp"><div class="grp-h rv"><span class="dot" style="background:var(--red)"></span><h3>Campaña 2 · Ventas</h3><span class="ct">Dos opciones: elegid la que más necesitéis</span></div><div class="camp"><article class="card rv" style="--k:var(--red)"><div class="viz"><svg viewBox="0 0 400 280" role="img" aria-label="Un coche viaja de Alemania a Pinto y los clientes lo reciben contentos">
+<path id="rutaA" d="M46 132C110 60 190 80 224 118S308 164 352 124" fill="none" stroke="#2c2c32" stroke-width="10" stroke-linecap="round"/>
+<path class="ruta" d="M46 132C110 60 190 80 224 118S308 164 352 124" fill="none" stroke="#E61F22" stroke-width="2.5"/>
+<g fill="#E61F22"><path d="M46 132C38 118 34 112 34 106A12 12 0 0 1 58 106C58 112 54 118 46 132Z"/><path d="M352 124C344 110 340 104 340 98A12 12 0 0 1 364 98C364 104 360 110 352 124Z"/></g>
+<g fill="#fff"><circle cx="46" cy="106" r="4"/><circle cx="352" cy="98" r="4"/></g>
+<g font-size="13" fill="#f4f4f5" text-anchor="middle"><text x="46" y="158">Alemania</text><text x="352" y="150">Pinto</text></g>
+<g><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.82;1" calcMode="linear"><mpath href="#rutaA"/></animateMotion>
+<g transform="translate(-37 -24) scale(.6)"><path d="M4 31C4 22 10 20 24 18C36 16 44 5 64 5C80 5 88 12 96 17C110 18 120 21 120 28L119 32H106A12 12 0 0 0 82 32H42A12 12 0 0 0 18 32H6Z" fill="#f4f4f5"/><path d="M41 17C48 10 54 8 64 8C74 8 80 12 86 17Z" fill="#111114"/><path d="M63 8V17" stroke="#f4f4f5" stroke-width="2"/><g fill="#0b0b0c" stroke="#9a9aa2" stroke-width="3"><circle cx="30" cy="32" r="8.5"/><circle cx="94" cy="32" r="8.5"/></g></g></g>
+<g class="fl"><g transform="translate(150 42)"><circle r="18" fill="#17171a" stroke="#E61F22" stroke-width="2"/><g fill="#f4f4f5"><circle cx="-5.76" cy="-3.2399999999999998" r="2.2"/><circle cx="5.76" cy="-3.2399999999999998" r="2.2"/></g><path d="M-7.56 3.6Q0 12.24 7.56 3.6" fill="none" stroke="#f4f4f5" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="fl2"><g transform="translate(200 32)"><circle r="22" fill="#17171a" stroke="#E61F22" stroke-width="2"/><g fill="#f4f4f5"><circle cx="-7.04" cy="-3.96" r="2.2"/><circle cx="7.04" cy="-3.96" r="2.2"/></g><path d="M-9.24 4.4Q0 14.96 9.24 4.4" fill="none" stroke="#f4f4f5" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="fl3"><g transform="translate(250 42)"><circle r="18" fill="#17171a" stroke="#E61F22" stroke-width="2"/><g fill="#f4f4f5"><circle cx="-5.76" cy="-3.2399999999999998" r="2.2"/><circle cx="5.76" cy="-3.2399999999999998" r="2.2"/></g><path d="M-7.56 3.6Q0 12.24 7.56 3.6" fill="none" stroke="#f4f4f5" stroke-width="2.4" stroke-linecap="round"/></g></g>
+<g font-size="15" fill="#ffd166" text-anchor="middle"><text class="paso" x="200" y="76">★★★★★</text></g>
+<g font-size="12" fill="#f4f4f5" text-anchor="middle">
+<g class="paso"><circle cx="70" cy="214" r="16" fill="#E61F22"/><path d="M63 214l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/><text x="70" y="250">Lo buscamos</text></g>
+<g class="paso p2"><circle cx="200" cy="214" r="16" fill="#E61F22"/><path d="M193 214l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/><text x="200" y="250">Lo traemos</text></g>
+<g class="paso p3"><circle cx="330" cy="214" r="16" fill="#E61F22"/><path d="M323 214l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/><text x="330" y="250">Te lo entregamos</text></g></g>
+<path class="flujo" d="M92 214H178M222 214H308" stroke="#E61F22" stroke-width="2" fill="none"/>
+</svg></div><div class="num">OPCIÓN A</div><h4>Jesús, el de las importaciones</h4><p class="why">Si quieres importar un coche, llámanos y te ayudamos.</p><dl><dt>Cómo</dt><dd>Jesús a cámara, con clientes felices, entregas y los coches que ya habéis traído.</dd><dt>Necesitamos</dt><dd>A Jesús, imágenes de entregas con permiso del cliente y cuántos coches habéis importado.</dd></dl></article><article class="card rv" style="--k:var(--red)"><div class="viz"><svg viewBox="0 0 400 280" role="img" aria-label="Personas conectadas alrededor de los coches de Auto Gallery">
+<g class="gira"><circle cx="200" cy="140" r="96" fill="none" stroke="#33333a" stroke-width="1.5" stroke-dasharray="3 9"/></g>
+<circle class="pulso" cx="200" cy="140" r="52" fill="none" stroke="#E61F22" stroke-width="2"/>
+<circle cx="200" cy="140" r="54" fill="#17171a" stroke="#E61F22" stroke-width="2"/>
+<g transform="translate(157 124) scale(.7)"><path d="M4 31C4 22 10 20 24 18C36 16 44 5 64 5C80 5 88 12 96 17C110 18 120 21 120 28L119 32H106A12 12 0 0 0 82 32H42A12 12 0 0 0 18 32H6Z" fill="#f4f4f5"/><path d="M41 17C48 10 54 8 64 8C74 8 80 12 86 17Z" fill="#111114"/><path d="M63 8V17" stroke="#f4f4f5" stroke-width="2"/><g fill="#0b0b0c" stroke="#9a9aa2" stroke-width="3"><circle cx="30" cy="32" r="8.5"/><circle cx="94" cy="32" r="8.5"/></g></g>
+<path class="flujo" d="M78 62L152 112M322 62L248 112M78 218L152 168M322 218L248 168" stroke="#E61F22" stroke-width="2.5" fill="none"/>
+<g class="fl"><g transform="translate(62 52)"><circle r="22" fill="#17171a" stroke="#E61F22" stroke-width="2"/><g fill="#f4f4f5"><circle cx="-7.04" cy="-3.96" r="2.2"/><circle cx="7.04" cy="-3.96" r="2.2"/></g><path d="M-9.24 4.4Q0 14.96 9.24 4.4" fill="none" stroke="#f4f4f5" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="fl2"><g transform="translate(338 52)"><circle r="22" fill="#17171a" stroke="#E61F22" stroke-width="2"/><g fill="#f4f4f5"><circle cx="-7.04" cy="-3.96" r="2.2"/><circle cx="7.04" cy="-3.96" r="2.2"/></g><path d="M-9.24 4.4Q0 14.96 9.24 4.4" fill="none" stroke="#f4f4f5" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="fl3"><g transform="translate(62 228)"><circle r="22" fill="#17171a" stroke="#E61F22" stroke-width="2"/><g fill="#f4f4f5"><circle cx="-7.04" cy="-3.96" r="2.2"/><circle cx="7.04" cy="-3.96" r="2.2"/></g><path d="M-9.24 4.4Q0 14.96 9.24 4.4" fill="none" stroke="#f4f4f5" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="fl"><g transform="translate(338 228)"><circle r="22" fill="#17171a" stroke="#E61F22" stroke-width="2"/><g fill="#f4f4f5"><circle cx="-7.04" cy="-3.96" r="2.2"/><circle cx="7.04" cy="-3.96" r="2.2"/></g><path d="M-9.24 4.4Q0 14.96 9.24 4.4" fill="none" stroke="#f4f4f5" stroke-width="2.4" stroke-linecap="round"/></g></g>
+<g class="paso"><rect x="145" y="16" width="110" height="30" rx="15" fill="#17171a" stroke="#E61F22" stroke-width="1.2"/><text x="200.0" y="36" text-anchor="middle" font-size="13" fill="#f4f4f5">Clientes felices</text></g><g class="paso p2"><rect x="10" y="125" width="110" height="30" rx="15" fill="#17171a" stroke="#E61F22" stroke-width="1.2"/><text x="65.0" y="145" text-anchor="middle" font-size="13" fill="#f4f4f5">Coches reales</text></g>
+<g class="paso p3"><rect x="280" y="125" width="110" height="30" rx="15" fill="#17171a" stroke="#E61F22" stroke-width="1.2"/><text x="335.0" y="145" text-anchor="middle" font-size="13" fill="#f4f4f5">Experiencia</text></g><g class="paso p2"><rect x="145" y="234" width="110" height="30" rx="15" fill="#17171a" stroke="#E61F22" stroke-width="1.2"/><text x="200.0" y="254" text-anchor="middle" font-size="13" fill="#f4f4f5">Confianza</text></g>
+</svg></div><div class="num">OPCIÓN B</div><h4>Buscamos inversores</h4><p class="why">La misma prueba de confianza, dirigida a quien quiera invertir con vosotros.</p><dl><dt>Cómo</dt><dd>Vuestra experiencia: clientes felices, coches gestionados y cómo trabajáis. Sin prometer rentabilidad.</dd><dt>Necesitamos</dt><dd>Qué le ofrecéis exactamente al inversor, las cifras reales y revisión legal antes de publicar.</dd></dl></article></div></div>
  </div>
 </section>
 
